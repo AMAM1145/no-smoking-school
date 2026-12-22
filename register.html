@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>申请注册 · 气体监测平台</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="auth-body">
+  <div class="auth-wrap">
+    <div class="auth-brand">
+      <div class="logo">气</div>
+      <div>
+        <h1>申请注册账号</h1>
+        <p>区域一 · 区域二 · 远程监控</p>
+      </div>
+    </div>
+    <div class="auth-card">
+      <h2>注册申请</h2>
+      <p class="sub">提交后需要管理员审核，审核通过后才能登录查看监测数据。</p>
+      <div id="message" class="form-msg" style="display:none"></div>
+      <form id="registerForm" autocomplete="off">
+        <label class="field">
+          <span>用户名</span>
+          <input id="username" type="text" required minlength="3" maxlength="32"
+                 placeholder="3-32 位中文、字母、数字或下划线" autofocus>
+        </label>
+        <label class="field">
+          <span>密码</span>
+          <input id="password" type="password" required minlength="6" maxlength="128" placeholder="至少 6 位">
+        </label>
+        <label class="field">
+          <span>确认密码</span>
+          <input id="password2" type="password" required minlength="6" maxlength="128" placeholder="再次输入密码">
+        </label>
+        <button id="registerBtn" class="btn primary block" type="submit">提交注册申请</button>
+      </form>
+      <div class="auth-links">
+        <a href="login.html">返回登录</a>
+        <span>账号由管理员审核</span>
+      </div>
+    </div>
+    <div class="auth-foot">账号和注册记录保存在本地电脑 E:\GasMonitorServer\data.db</div>
+  </div>
+  <script src="assets/config.js"></script>
+  <script src="assets/auth.js"></script>
+  <script>
+    (function () {
+      var msg = document.getElementById('message');
+      var btn = document.getElementById('registerBtn');
+
+      function show(text, ok) {
+        msg.textContent = text;
+        msg.className = 'form-msg ' + (ok ? 'success' : 'error');
+        msg.style.display = 'block';
+      }
+
+      document.getElementById('registerForm').addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        msg.style.display = 'none';
+        btn.disabled = true;
+        btn.textContent = '提交中...';
+        try {
+          var data = await GasAuth.api('/api/register', {
+            method: 'POST',
+            body: {
+              username: document.getElementById('username').value.trim(),
+              password: document.getElementById('password').value,
+              password2: document.getElementById('password2').value
+            }
+          });
+          show(data.message || '申请已提交，等待管理员审核', true);
+        } catch (e) {
+          show(e.message || '提交失败', false);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '提交注册申请';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

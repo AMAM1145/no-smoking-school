@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>气体监测平台</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="auth-body">
+  <div class="auth-wrap">
+    <div class="auth-card" style="text-align:center">
+      <div class="logo" style="margin:0 auto 14px auto;width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#38bdf8,#2dd4bf);color:#04131e;font-weight:900;font-size:24px">气</div>
+      <h2>气体监测平台</h2>
+      <p class="sub">正在进入...</p>
+    </div>
+  </div>
+  <script src="assets/config.js"></script>
+  <script src="assets/auth.js"></script>
+  <script>
+    if (GasAuth.token()) {
+      GasAuth.api('/api/me').then(function (d) {
+        location.replace(d.user.role === 'admin' ? 'admin.html' : 'dashboard.html');
+      }).catch(function () {
+        location.replace('login.html');
+      });
+    } else {
+      location.replace('login.html');
+    }
+  </script>
+</body>
+</html>

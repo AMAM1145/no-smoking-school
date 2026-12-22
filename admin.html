@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>管理员控制台 · 气体监测平台</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="admin-page">
+  <div class="admin-shell">
+    <aside class="admin-rail">
+      <div class="rail-brand">
+        <span class="rail-sigil">管</span>
+        <div>
+          <strong>管理控制台</strong>
+          <small>ADMIN CONSOLE</small>
+        </div>
+      </div>
+      <nav class="rail-nav">
+        <a href="#overview"><span class="nav-ico">◈</span>系统概览</a>
+        <a href="#pending"><span class="nav-ico">◷</span>注册申请 <span class="nav-badge" id="navPending">0</span></a>
+        <a href="#users"><span class="nav-ico">◎</span>用户管理</a>
+        <a href="#device"><span class="nav-ico">⌘</span>设备与安全</a>
+        <a href="#logs"><span class="nav-ico">≡</span>操作日志</a>
+      </nav>
+      <div class="rail-divider"></div>
+      <nav class="rail-nav rail-nav-secondary">
+        <a href="dashboard.html"><span class="nav-ico">▣</span>监测面板</a>
+        <a href="login.html" id="logoutLink"><span class="nav-ico">↪</span>退出登录</a>
+      </nav>
+      <div class="rail-user">
+        <span class="rail-user-label">当前管理员</span>
+        <strong id="railUsername">--</strong>
+        <span class="rail-user-role">ADMIN</span>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <div>
+          <span class="eyebrow">ADMIN CONSOLE</span>
+          <h1>管理员控制台</h1>
+          <p>审核注册申请、管理用户、配置串口设备与系统安全。</p>
+        </div>
+        <div class="admin-header-actions">
+          <span class="role-chip admin">管理员</span>
+          <span class="user-chip" id="headerUsername">--</span>
+          <a class="btn ghost small-btn" href="dashboard.html">监测面板</a>
+          <a class="btn ghost small-btn" href="login.html" id="logoutLink2">退出</a>
+        </div>
+      </header>
+
+      <div id="flash" class="flash success" style="display:none"></div>
+
+      <section id="overview" class="admin-section">
+        <div class="section-head">
+          <div><span class="eyebrow">OVERVIEW</span><h2>系统概览</h2></div>
+          <span class="section-note">账号与设备状态实时统计</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><span>注册用户总数</span><strong id="statUsers">0</strong><small>全部已保存账号</small></div>
+          <div class="stat-card highlight"><span>待审核申请</span><strong id="statPending">0</strong><small>等待管理员处理</small></div>
+          <div class="stat-card"><span>当前在线账号</span><strong id="statActive">0</strong><small>最近 60 秒有活动</small></div>
+          <div class="stat-card"><span>采集设备状态</span><strong id="statBoard">离线</strong><small>串口 / 设备地址状态</small></div>
+        </div>
+        <div class="system-panel">
+          <div class="system-row"><span class="system-label">外网入口</span><span class="system-value" id="publicUrl">--</span></div>
+          <div class="system-row"><span class="system-label">局域网地址</span><span class="system-value" id="lanUrl">--</span></div>
+          <div class="system-row"><span class="system-label">隧道状态</span><span class="system-value muted" id="tunnelStatus">--</span></div>
+        </div>
+      </section>
+
+      <section id="pending" class="admin-section">
+        <div class="section-head">
+          <div><span class="eyebrow">REGISTRATION REQUESTS</span><h2>注册申请</h2></div>
+          <span class="section-note">普通用户提交的账号申请</span>
+        </div>
+        <div class="admin-two-col">
+          <div class="admin-panel">
+            <div class="panel-head"><h3>待审核列表</h3><span class="panel-count" id="pendingCount">0 条</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>用户名</th><th>申请时间</th><th>状态</th><th>操作</th></tr></thead>
+                <tbody id="pendingRows"><tr><td colspan="4" class="empty">加载中...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="admin-panel">
+            <div class="panel-head"><h3>直接添加用户</h3><span class="panel-count">管理员操作</span></div>
+            <form id="addUserForm" autocomplete="off">
+              <label class="field"><span>用户名</span><input name="username" required minlength="3" maxlength="32" placeholder="3-32 位中文/字母/数字/下划线"></label>
+              <label class="field"><span>初始密码</span><input name="password" type="password" required minlength="6" maxlength="128" placeholder="至少 6 位"></label>
+              <label class="field"><span>账号角色</span>
+                <select name="role">
+                  <option value="client">普通用户（监测端）</option>
+                  <option value="admin">管理员（管理控制台）</option>
+                </select>
+              </label>
+              <button class="btn primary block" type="submit">添加用户</button>
+            </form>
+            <p class="help">直接添加的账号状态为“已通过”，无需再次审核。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="users" class="admin-section">
+        <div class="section-head">
+          <div><span class="eyebrow">USER DIRECTORY</span><h2>用户管理</h2></div>
+          <span class="section-note">同一账号只允许一个活跃会话，可强制下线</span>
+        </div>
+        <div class="admin-panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>用户名</th><th>角色</th><th>状态</th><th>创建时间</th><th>最近登录</th><th>会话</th><th>操作</th></tr></thead>
+              <tbody id="userRows"><tr><td colspan="8" class="empty">加载中...</td></tr></tbody>
+            </table>
+          </div>
+          <p class="help">普通用户只能进入监测中心；管理员才能进入本控制台。删除用户会同时清除其登录会话。</p>
+        </div>
+      </section>
+
+      <section id="device" class="admin-section">
+        <div class="section-head">
+          <div><span class="eyebrow">DEVICE &amp; SECURITY</span><h2>设备与安全</h2></div>
+          <span class="section-note">监测板连接、管理员密码</span>
+        </div>
+        <div class="admin-two-col">
+          <div class="admin-panel">
+            <div class="panel-head"><h3>采集设备连接</h3><span class="panel-count">ESP32</span></div>
+            <div class="device-status"><span class="live-dot"></span><span>当前实际连接：<strong id="boardCurrent">--</strong></span></div>
+            <form id="settingsForm" autocomplete="off">
+              <label class="field"><span>监测板地址（留空 = 自动发现）</span><input name="board_url" id="boardUrlInput" placeholder="例如 http://192.168.1.15"></label>
+              <div class="form-grid">
+                <label class="field"><span>板端账号</span><input name="board_user" id="boardUserInput" required></label>
+                <label class="field"><span>板端密码</span><input name="board_pass" id="boardPassInput" type="password" required></label>
+                <label class="field"><span>轮询间隔（秒）</span><input name="poll_interval" id="pollIntervalInput" type="number" min="0.5" max="10" step="0.1"></label>
+                <label class="field"><span>&nbsp;</span><button class="btn primary block" type="submit">保存连接设置</button></label>
+              </div>
+            </form>
+            <p class="help">当前电脑使用 USB 串口时，实际连接会显示为 <code>serial:COMx</code>；请确保没有同时运行旧版串口程序。</p>
+          </div>
+          <div class="admin-panel">
+            <div class="panel-head"><h3>管理员密码</h3><span class="panel-count">安全</span></div>
+            <form id="passwordForm" autocomplete="off">
+              <label class="field"><span>原密码</span><input name="old_password" type="password" required></label>
+              <div class="form-grid">
+                <label class="field"><span>新密码</span><input name="new_password" type="password" required minlength="6"></label>
+                <label class="field"><span>确认新密码</span><input name="new_password2" type="password" required minlength="6"></label>
+              </div>
+              <button class="btn primary" type="submit">修改管理员密码</button>
+            </form>
+            <div class="divider"></div>
+            <p class="help">默认管理员为 <code>admin / admin123456</code>，首次使用后请立即修改。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="logs" class="admin-section">
+        <div class="section-head">
+          <div><span class="eyebrow">AUDIT LOG</span><h2>最近操作</h2></div>
+          <span class="section-note">用户审核、删除、阈值和基线操作</span>
+        </div>
+        <div class="admin-panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>详情</th></tr></thead>
+              <tbody id="eventRows"><tr><td colspan="4" class="empty">加载中...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/auth.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>
