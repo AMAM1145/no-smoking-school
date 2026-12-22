@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>气体监测平台</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body class="auth-body">
   <div class="auth-wrap">
@@ -14,8 +14,8 @@
       <p class="sub">正在进入...</p>
     </div>
   </div>
-  <script src="assets/config.js"></script>
-  <script src="assets/auth.js"></script>
+  <script src="assets/config.js?v=4"></script>
+  <script src="assets/auth.js?v=4"></script>
   <script>
     if (GasAuth.token()) {
       GasAuth.api('/api/me').then(function (d) {

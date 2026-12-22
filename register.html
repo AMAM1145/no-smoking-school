@@ -4,20 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>申请注册 · 气体监测平台</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body class="auth-body">
   <div class="auth-wrap">
     <div class="auth-brand">
       <div class="logo">气</div>
-      <div>
-        <h1>申请注册账号</h1>
-        <p>区域一 · 区域二 · 远程监控</p>
-      </div>
+      <h1>气体监测平台</h1>
     </div>
     <div class="auth-card">
-      <h2>注册申请</h2>
-      <p class="sub">提交后需要管理员审核，审核通过后才能登录查看监测数据。</p>
+      <h2>申请注册</h2>
       <div id="message" class="form-msg" style="display:none"></div>
       <form id="registerForm" autocomplete="off">
         <label class="field">
@@ -33,17 +29,15 @@
           <span>确认密码</span>
           <input id="password2" type="password" required minlength="6" maxlength="128" placeholder="再次输入密码">
         </label>
-        <button id="registerBtn" class="btn primary block" type="submit">提交注册申请</button>
+        <button id="registerBtn" class="btn primary block" type="submit">提交申请</button>
       </form>
       <div class="auth-links">
         <a href="login.html">返回登录</a>
-        <span>账号由管理员审核</span>
       </div>
     </div>
-    <div class="auth-foot">账号和注册记录保存在本地电脑 E:\GasMonitorServer\data.db</div>
   </div>
-  <script src="assets/config.js"></script>
-  <script src="assets/auth.js"></script>
+  <script src="assets/config.js?v=4"></script>
+  <script src="assets/auth.js?v=4"></script>
   <script>
     (function () {
       var msg = document.getElementById('message');
@@ -74,7 +68,7 @@
           show(e.message || '提交失败', false);
         } finally {
           btn.disabled = false;
-          btn.textContent = '提交注册申请';
+          btn.textContent = '提交申请';
         }
       });
     })();

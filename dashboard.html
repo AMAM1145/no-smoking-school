@@ -4,32 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>监测中心 · 气体监测平台</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body class="client-page">
   <div class="app-frame">
     <header class="app-bar">
-      <a class="brand" href="dashboard.html" aria-label="返回监测中心">
+      <a class="brand" href="dashboard.html">
         <span class="brand-sigil">气</span>
-        <span class="brand-copy">
-          <strong>气体监测平台</strong>
-          <small><span id="roleText">用户</span>端 · 区域一 / 区域二</small>
-        </span>
+        <strong>气体监测平台</strong>
       </a>
       <div class="app-bar-right">
-        <span class="role-chip" id="roleChip">用户</span>
-        <span class="user-chip" id="usernameText">--</span>
-        <a class="btn ghost small-btn" id="adminLink" href="admin.html" style="display:none">管理后台</a>
-        <a class="btn ghost small-btn" id="logoutLink" href="login.html">退出</a>
+        <details class="user-menu">
+          <summary aria-label="菜单">⋯</summary>
+          <div class="menu-panel">
+            <span class="menu-user" id="usernameText">--</span>
+            <a id="adminLink" href="admin.html" style="display:none">管理后台</a>
+            <a href="login.html" id="logoutLink">退出登录</a>
+          </div>
+        </details>
       </div>
     </header>
 
-    <div class="system-strip">
-      <span class="strip-item"><span class="live-dot"></span>采集链路 <strong id="boardStateText">连接中</strong></span>
-      <span class="strip-item">最后更新 <strong id="lastUpdateText">--</strong></span>
-      <span class="strip-item">外网入口 <a id="publicUrlLink" href="#" target="_blank" rel="noreferrer">尚未就绪</a></span>
-      <span class="strip-item muted" id="tunnelStatus">隧道连接中</span>
-      <span class="strip-item muted">数据源 <code id="boardUrlText">--</code></span>
+    <div class="status-line">
+      <span class="live-dot"></span>
+      <span id="boardStateText">连接中</span>
+      <span class="status-sep">·</span>
+      <span>最后更新 <span id="lastUpdateText">--</span></span>
     </div>
 
     <div id="offlineBar" class="offline-bar">
@@ -43,22 +43,10 @@
     </div>
 
     <main class="client-main">
-      <div class="page-heading">
-        <div>
-          <span class="eyebrow">LIVE MONITORING</span>
-          <h1>实时监测</h1>
-          <p>区域一与区域二独立采集、独立判定，报警状态分别显示。</p>
-        </div>
-        <div class="data-pulse"><span class="live-dot"></span> 自动刷新中</div>
-      </div>
-
       <section class="zone-grid">
         <article class="zone-card zone-one" id="zone-card-1">
           <div class="zone-head">
-            <div>
-              <span class="eyebrow">ZONE 01</span>
-              <h2>区域一</h2>
-            </div>
+            <h2>区域一</h2>
             <span class="status-pill" id="status-1">连接中</span>
           </div>
           <div class="reading">
@@ -73,10 +61,10 @@
           </div>
           <div class="controls">
             <label class="threshold-field" for="thr-input-1">
-              <span>区域一阈值 <small>0 = 自动</small></span>
+              <span>阈值</span>
               <input id="thr-input-1" type="number" min="0" max="4095" step="1" value="">
             </label>
-            <button class="btn primary" id="set-thr-1" type="button">设置阈值</button>
+            <button class="btn primary" id="set-thr-1" type="button">设置</button>
             <button class="btn" id="auto-thr-1" type="button">自动</button>
             <button class="btn danger-ghost" id="reset-1" type="button">重置基线</button>
           </div>
@@ -84,10 +72,7 @@
 
         <article class="zone-card zone-two" id="zone-card-2">
           <div class="zone-head">
-            <div>
-              <span class="eyebrow">ZONE 02</span>
-              <h2>区域二</h2>
-            </div>
+            <h2>区域二</h2>
             <span class="status-pill" id="status-2">连接中</span>
           </div>
           <div class="reading">
@@ -102,10 +87,10 @@
           </div>
           <div class="controls">
             <label class="threshold-field" for="thr-input-2">
-              <span>区域二阈值 <small>0 = 自动</small></span>
+              <span>阈值</span>
               <input id="thr-input-2" type="number" min="0" max="4095" step="1" value="">
             </label>
-            <button class="btn primary" id="set-thr-2" type="button">设置阈值</button>
+            <button class="btn primary" id="set-thr-2" type="button">设置</button>
             <button class="btn" id="auto-thr-2" type="button">自动</button>
             <button class="btn danger-ghost" id="reset-2" type="button">重置基线</button>
           </div>
@@ -115,38 +100,25 @@
       <section class="chart-grid">
         <article class="chart-card">
           <div class="chart-head">
-            <div>
-              <span class="eyebrow">TREND 01</span>
-              <h3>区域一趋势</h3>
-            </div>
+            <h3>区域一趋势</h3>
             <span id="chart-meta-1">--</span>
           </div>
           <canvas id="chart-1"></canvas>
         </article>
         <article class="chart-card">
           <div class="chart-head">
-            <div>
-              <span class="eyebrow">TREND 02</span>
-              <h3>区域二趋势</h3>
-            </div>
+            <h3>区域二趋势</h3>
             <span id="chart-meta-2">--</span>
           </div>
           <canvas id="chart-2"></canvas>
         </article>
       </section>
-
-      <div class="client-footnote">
-        <span class="live-dot"></span>
-        <span>阈值、基线和报警状态均按区域独立处理</span>
-        <span class="foot-dot">·</span>
-        <span>同一账号只允许一台设备在线</span>
-      </div>
     </main>
   </div>
 
   <div id="toast" class="toast"></div>
-  <script src="assets/config.js"></script>
-  <script src="assets/auth.js"></script>
-  <script src="assets/dashboard.js"></script>
+  <script src="assets/config.js?v=4"></script>
+  <script src="assets/auth.js?v=4"></script>
+  <script src="assets/dashboard.js?v=4"></script>
 </body>
 </html>

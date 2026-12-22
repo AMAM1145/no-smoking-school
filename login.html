@@ -4,20 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>登录 · 气体监测平台</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body class="auth-body">
   <div class="auth-wrap">
     <div class="auth-brand">
       <div class="logo">气</div>
-      <div>
-        <h1>气体监测平台</h1>
-        <p>区域一 · 区域二 · 远程监控</p>
-      </div>
+      <h1>气体监测平台</h1>
     </div>
     <div class="auth-card">
       <h2>用户登录</h2>
-      <p class="sub">普通用户进入监测中心；管理员登录后进入管理控制台。</p>
       <div id="message" class="form-msg error" style="display:none"></div>
       <form id="loginForm" autocomplete="off">
         <label class="field">
@@ -31,49 +27,22 @@
         <button id="loginBtn" class="btn primary block" type="submit">登录</button>
       </form>
       <div class="auth-links">
-        <span>还没有账号？</span>
         <a href="register.html">申请注册账号</a>
       </div>
-      <div class="auth-links" style="justify-content:center;margin-top:12px;">
-        <span>同一账号同一时间只允许一台设备在线</span>
-      </div>
-      <div class="divider"></div>
-      <details class="help">
-        <summary style="cursor:pointer">服务器连接设置</summary>
-        <label class="field" style="margin-top:10px">
-          <span>后端地址</span>
-          <input id="apiBase" type="url" placeholder="https://你的子域名.serveo.net">
-        </label>
-        <button id="saveApi" class="btn small-btn" type="button">保存地址</button>
-        <p class="help" id="apiStatus"></p>
-      </details>
     </div>
-    <div class="auth-foot">GitHub Pages 前端 · 数据保存在本地电脑</div>
   </div>
-  <script src="assets/config.js"></script>
-  <script src="assets/auth.js"></script>
+  <script src="assets/config.js?v=4"></script>
+  <script src="assets/auth.js?v=4"></script>
   <script>
     (function () {
       var msg = document.getElementById('message');
       var btn = document.getElementById('loginBtn');
-      var apiInput = document.getElementById('apiBase');
-      apiInput.value = GasAuth.apiBase();
 
       function showError(text) {
         msg.textContent = text;
         msg.className = 'form-msg error';
         msg.style.display = 'block';
       }
-
-      document.getElementById('saveApi').addEventListener('click', function () {
-        var v = apiInput.value.trim();
-        if (v && !/^https?:\/\//i.test(v)) {
-          document.getElementById('apiStatus').textContent = '地址必须以 http:// 或 https:// 开头';
-          return;
-        }
-        GasAuth.setApiBase(v);
-        document.getElementById('apiStatus').textContent = '已保存：' + (GasAuth.apiBase() || '未设置');
-      });
 
       document.getElementById('loginForm').addEventListener('submit', async function (ev) {
         ev.preventDefault();
@@ -98,7 +67,6 @@
         }
       });
 
-      // 已经登录过的浏览器直接进入对应页面
       if (GasAuth.token()) {
         GasAuth.api('/api/me').then(function (d) {
           location.href = d.user.role === 'admin' ? 'admin.html' : 'dashboard.html';

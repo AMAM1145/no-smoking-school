@@ -215,11 +215,15 @@
     drawChart('chart-1', 'chart-meta-1', z1, '#38bdf8', online);
     drawChart('chart-2', 'chart-meta-2', z2, '#fbbf24', online);
 
-    $('lastUpdateText').textContent = fmtTime(data.updated);
-    $('boardStateText').textContent = online ? '板子在线' : '板子离线';
-    $('boardUrlText').textContent = data.board_url || '未设置';
+    var lastEl = $('lastUpdateText');
+    if (lastEl) lastEl.textContent = fmtTime(data.updated);
+    var boardEl = $('boardStateText');
+    if (boardEl) boardEl.textContent = online ? '在线' : '离线';
+    var boardUrlEl = $('boardUrlText');
+    if (boardUrlEl) boardUrlEl.textContent = data.board_url || '未设置';
     updatePublicUrl(data.public_url || '');
-    if (data.tunnel_status) $('tunnelStatus').textContent = data.tunnel_status;
+    var tunnelEl = $('tunnelStatus');
+    if (tunnelEl && data.tunnel_status) tunnelEl.textContent = data.tunnel_status;
     if (data.lan_url) {
       // 局域网地址在模板中已渲染，运行期无需替换
     }
