@@ -123,7 +123,7 @@
       var ty = yOf(thr);
       ctx.save();
       ctx.setLineDash([5, 4]);
-      ctx.strokeStyle = 'rgba(251,191,36,.55)';
+      ctx.strokeStyle = 'rgba(255, 107, 107, .8)';
       ctx.beginPath();
       ctx.moveTo(padL, ty);
       ctx.lineTo(w - padR, ty);
