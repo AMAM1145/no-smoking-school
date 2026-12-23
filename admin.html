@@ -18,6 +18,9 @@
       </div>
       <nav class="rail-nav">
         <a href="#overview"><span class="nav-ico">◈</span>系统概览</a>
+        <a href="#alarms"><span class="nav-ico">!</span>报警处理</a>
+        <a href="#push"><span class="nav-ico">↗</span>微信推送</a>
+        <a href="#schedules"><span class="nav-ico">◷</span>定时规则</a>
         <a href="#pending"><span class="nav-ico">◷</span>注册申请 <span class="nav-badge" id="navPending">0</span></a>
         <a href="#users"><span class="nav-ico">◎</span>用户管理</a>
         <a href="#device"><span class="nav-ico">⌘</span>设备与安全</a>
@@ -66,6 +69,83 @@
           <div class="system-row"><span class="system-label">外网入口</span><span class="system-value" id="publicUrl">--</span></div>
           <div class="system-row"><span class="system-label">局域网地址</span><span class="system-value" id="lanUrl">--</span></div>
           <div class="system-row"><span class="system-label">隧道状态</span><span class="system-value muted" id="tunnelStatus">--</span></div>
+        </div>
+      </section>
+
+      <section id="alarms" class="admin-section">
+        <div class="section-head">
+          <div><h2>报警处理</h2></div>
+          <span class="section-note">报警事件确认与处理记录</span>
+        </div>
+        <div class="admin-panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>区域</th><th>开始时间</th><th>峰值 / 阈值</th><th>状态</th><th>处理人 / 备注</th><th>操作</th></tr></thead>
+              <tbody id="alarmRows"><tr><td colspan="6" class="empty">加载中...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="push" class="admin-section">
+        <div class="section-head">
+          <div><h2>微信报警推送</h2></div>
+          <span class="section-note">报警触发时推送到微信</span>
+        </div>
+        <div class="admin-panel">
+          <form id="pushForm" autocomplete="off">
+            <label class="field"><span>推送方式</span>
+              <select id="pushProvider" name="provider">
+                <option value="none">不启用</option>
+                <option value="serverchan">Server酱（微信）</option>
+                <option value="pushplus">PushPlus（微信）</option>
+                <option value="wecom">企业微信机器人</option>
+              </select>
+            </label>
+            <label class="field"><span>Token / SendKey / 机器人 Webhook</span>
+              <input id="pushToken" name="token" type="password" placeholder="Server酱 SendKey、PushPlus Token，或企业微信机器人 Webhook">
+            </label>
+            <button class="btn primary" type="submit">保存推送设置</button>
+            <button class="btn" id="pushTestBtn" type="button" style="margin-left:8px;">发送测试推送</button>
+          </form>
+          <p class="help">Server酱：填写 SendKey；PushPlus：填写 Token；企业微信机器人：填写完整 Webhook 地址或 key。保存后可在手机微信中接收报警。</p>
+        </div>
+      </section>
+
+      <section id="schedules" class="admin-section">
+        <div class="section-head">
+          <div><h2>定时规则</h2></div>
+          <span class="section-note">到点自动设置区域阈值；0 表示自动阈值</span>
+        </div>
+        <div class="admin-two-col">
+          <div class="admin-panel">
+            <div class="panel-head"><h3>已有规则</h3><span class="panel-count" id="scheduleCount">0 条</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>名称</th><th>时间</th><th>日期</th><th>区域一</th><th>区域二</th><th>操作</th></tr></thead>
+                <tbody id="scheduleRows"><tr><td colspan="6" class="empty">加载中...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="admin-panel">
+            <div class="panel-head"><h3>新增规则</h3><span class="panel-count">每天 / 工作日 / 周末</span></div>
+            <form id="scheduleForm" autocomplete="off">
+              <label class="field"><span>规则名称</span><input name="name" maxlength="60" placeholder="例如：上课时间阈值"></label>
+              <div class="form-grid">
+                <label class="field"><span>触发时间</span><input name="time" type="time" required></label>
+                <label class="field"><span>日期</span>
+                  <select name="days">
+                    <option value="daily">每天</option>
+                    <option value="weekdays">工作日</option>
+                    <option value="weekends">周末</option>
+                  </select>
+                </label>
+                <label class="field"><span>区域一阈值（空 = 不修改）</span><input name="zone1_threshold" type="number" min="0" max="4095" placeholder="0-4095"></label>
+                <label class="field"><span>区域二阈值（空 = 不修改）</span><input name="zone2_threshold" type="number" min="0" max="4095" placeholder="0-4095"></label>
+              </div>
+              <button class="btn primary" type="submit">添加定时规则</button>
+            </form>
+          </div>
         </div>
       </section>
 
@@ -173,6 +253,6 @@
 
   <script src="assets/config.js?v=4"></script>
   <script src="assets/auth.js?v=4"></script>
-  <script src="assets/admin.js?v=4"></script>
+  <script src="assets/admin.js?v=5"></script>
 </body>
 </html>
